@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomNotificationType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customNotifTypeName>FieldFix_Dispatch_Alert</customNotifTypeName>
+    <description>Sent to dispatchers when a request could not be assigned.</description>
+    <desktop>true</desktop>
+    <masterLabel>FieldFix Dispatch Alert</masterLabel>
+    <mobile>true</mobile>
+</CustomNotificationType>

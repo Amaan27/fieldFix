@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomApplication xmlns="http://soap.sforce.com/2006/04/metadata">
+    <brand>
+        <headerColor>#0B5CAB</headerColor>
+        <shouldOverrideOrgTheme>false</shouldOverrideOrgTheme>
+    </brand>
+    <description>Service request intake, technician dispatch and SLA tracking.</description>
+    <formFactors>Large</formFactors>
+    <formFactors>Small</formFactors>
+    <isNavAutoTempTabsDisabled>false</isNavAutoTempTabsDisabled>
+    <isNavPersonalizationDisabled>false</isNavPersonalizationDisabled>
+    <label>FieldFix</label>
+    <navType>Standard</navType>
+    <tabs>Dispatcher_Board</tabs>
+    <tabs>Request_Intake</tabs>
+    <tabs>Service_Request__c</tabs>
+    <tabs>Technician__c</tabs>
+    <tabs>Territory__c</tabs>
+    <tabs>Skill__c</tabs>
+    <uiType>Lightning</uiType>
+</CustomApplication>

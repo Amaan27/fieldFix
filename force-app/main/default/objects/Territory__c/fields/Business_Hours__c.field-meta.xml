@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Business_Hours__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>Working hours used for SLA deadlines. The org default is used when empty.</description>
+    <inlineHelpText>Working hours used for SLA deadlines. The org default is used when empty.</inlineHelpText>
+    <label>Business Hours</label>
+    <referenceTo>BusinessHours</referenceTo>
+    <relationshipLabel>Territories</relationshipLabel>
+    <relationshipName>Territories</relationshipName>
+    <required>false</required>
+    <type>Lookup</type>
+</CustomField>

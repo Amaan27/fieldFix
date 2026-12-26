@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomNotificationType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customNotifTypeName>FieldFix_SLA_Escalation</customNotifTypeName>
+    <description>Sent to service managers when an SLA is at risk or breached.</description>
+    <desktop>true</desktop>
+    <masterLabel>FieldFix SLA Escalation</masterLabel>
+    <mobile>true</mobile>
+</CustomNotificationType>

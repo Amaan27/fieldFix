@@ -1,0 +1,68 @@
+<template>
+  <lightning-modal-header label={heading}></lightning-modal-header>
+  <lightning-modal-body>
+    <template lwc:if={errorMessage}>
+      <div
+        class="slds-notify slds-notify_alert slds-alert_error slds-m-bottom_medium"
+        role="alert"
+      >
+        <h2>{errorMessage}</h2>
+      </div>
+    </template>
+    <p class="slds-m-bottom_medium">{requestSummary}</p>
+    <template lwc:if={loading}>
+      <div class="slds-is-relative slds-p-vertical_xx-large">
+        <lightning-spinner
+          alternative-text="Loading technicians"
+          size="small"
+        ></lightning-spinner>
+      </div>
+    </template>
+    <template lwc:else>
+      <lightning-combobox
+        name="technician"
+        label="Technician"
+        placeholder="Select a technician"
+        field-level-help="Best match first: territory, skill, capacity, lowest workload, highest level."
+        options={options}
+        value={technicianId}
+        onchange={handleTechnicianChange}
+        required
+      ></lightning-combobox>
+      <template lwc:if={needsOverride}>
+        <lightning-input
+          class="slds-m-top_small"
+          type="checkbox"
+          name="override"
+          label="This technician is at maximum open jobs. Assign anyway."
+          checked={allowOverCapacity}
+          onchange={handleOverrideChange}
+        ></lightning-input>
+      </template>
+      <lightning-textarea
+        class="slds-m-top_small"
+        name="reason"
+        label="Reason"
+        max-length="255"
+        value={reason}
+        onchange={handleReasonChange}
+        required
+      ></lightning-textarea>
+    </template>
+  </lightning-modal-body>
+  <lightning-modal-footer>
+    <lightning-button
+      label="Cancel"
+      onclick={handleCancel}
+      disabled={saving}
+    ></lightning-button>
+    <lightning-button
+      class="slds-m-left_x-small"
+      variant="brand"
+      label="Assign"
+      data-id="save"
+      onclick={handleSave}
+      disabled={saveDisabled}
+    ></lightning-button>
+  </lightning-modal-footer>
+</template>

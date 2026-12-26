@@ -1,0 +1,10 @@
+{
+  "orgName": "FieldFix",
+  "edition": "developer",
+  "hasSampleData": false,
+  "features": ["EnableSetPasswordInApi"],
+  "settings": {
+    "lightningExperienceSettings": { "enableS1DesktopEnabled": true },
+    "deploymentSettings": { "doesSkipAsyncApexValidation": true }
+  }
+}

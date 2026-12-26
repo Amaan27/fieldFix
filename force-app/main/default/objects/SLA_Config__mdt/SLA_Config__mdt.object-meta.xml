@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>SLA target per priority. Change these records to change SLA rules without code.</description>
+    <label>SLA Config</label>
+    <pluralLabel>SLA Configs</pluralLabel>
+    <visibility>Public</visibility>
+</CustomObject>

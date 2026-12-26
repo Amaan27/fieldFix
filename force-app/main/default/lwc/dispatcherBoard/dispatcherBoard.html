@@ -1,0 +1,95 @@
+<template>
+  <lightning-card
+    title="Dispatcher Board"
+    icon-name="standard:service_appointment"
+  >
+    <div slot="actions" class="slds-grid slds-grid_vertical-align-center">
+      <span
+        class="slds-m-right_small slds-text-color_weak"
+        data-id="live-status"
+        >{liveLabel}</span
+      >
+      <lightning-button-icon
+        icon-name="utility:refresh"
+        alternative-text="Refresh board"
+        title="Refresh board"
+        onclick={handleRefresh}
+      ></lightning-button-icon>
+    </div>
+
+    <div class="slds-p-horizontal_medium">
+      <div
+        class="slds-grid slds-wrap slds-grid_vertical-align-end slds-m-bottom_medium"
+      >
+        <lightning-combobox
+          class="slds-m-right_large"
+          name="territory"
+          label="Territory"
+          value={territoryId}
+          options={territoryOptions}
+          onchange={handleTerritoryChange}
+        ></lightning-combobox>
+        <lightning-input
+          type="toggle"
+          label="Show"
+          message-toggle-active="Needs attention"
+          message-toggle-inactive="All open requests"
+          checked={attentionOnly}
+          onchange={handleAttentionChange}
+        ></lightning-input>
+      </div>
+
+      <ul class="slds-grid slds-wrap slds-gutters_small slds-m-bottom_medium">
+        <template for:each={tiles} for:item="tile">
+          <li
+            key={tile.key}
+            class="slds-col slds-size_1-of-2 slds-large-size_1-of-4 slds-m-bottom_small"
+          >
+            <div
+              class="slds-box slds-box_small slds-theme_default"
+              data-tile={tile.key}
+            >
+              <div class="slds-text-color_weak">
+                <lightning-icon
+                  icon-name={tile.icon}
+                  size="x-small"
+                  variant={tile.variant}
+                  class="slds-m-right_x-small"
+                ></lightning-icon
+                >{tile.label}
+              </div>
+              <div class="slds-text-heading_large">{tile.value}</div>
+            </div>
+          </li>
+        </template>
+      </ul>
+
+      <template lwc:if={errorMessage}>
+        <div
+          class="slds-notify slds-notify_alert slds-alert_error slds-m-bottom_medium"
+          role="alert"
+        >
+          <h2>{errorMessage}</h2>
+        </div>
+      </template>
+
+      <div class="slds-grid slds-wrap slds-gutters">
+        <section
+          class="slds-col slds-size_1-of-1 slds-large-size_9-of-12 slds-m-bottom_medium"
+        >
+          <c-request-list
+            requests={requests}
+            attention-only={attentionOnly}
+            loading={loadingRequests}
+            onassignrequest={handleAssignRequest}
+          ></c-request-list>
+        </section>
+        <section
+          class="slds-col slds-size_1-of-1 slds-large-size_3-of-12 slds-m-bottom_medium"
+        >
+          <c-technician-panel technicians={technicians}></c-technician-panel>
+        </section>
+      </div>
+    </div>
+  </lightning-card>
+</template>

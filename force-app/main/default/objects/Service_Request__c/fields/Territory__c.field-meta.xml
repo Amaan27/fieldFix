@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Territory__c</fullName>
+    <deleteConstraint>Restrict</deleteConstraint>
+    <description>Area the job is in. Needed for auto-assignment.</description>
+    <inlineHelpText>Area the job is in. Needed for auto-assignment.</inlineHelpText>
+    <label>Territory</label>
+    <referenceTo>Territory__c</referenceTo>
+    <relationshipLabel>Service Requests</relationshipLabel>
+    <relationshipName>Service_Requests</relationshipName>
+    <required>false</required>
+    <type>Lookup</type>
+</CustomField>

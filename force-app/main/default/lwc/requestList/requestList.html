@@ -1,0 +1,30 @@
+<template>
+  <h2 class="slds-text-heading_small slds-m-bottom_small">{heading}</h2>
+  <template lwc:if={loading}>
+    <div class="slds-is-relative slds-p-vertical_xx-large">
+      <lightning-spinner
+        alternative-text="Loading requests"
+        size="small"
+      ></lightning-spinner>
+    </div>
+  </template>
+  <template lwc:elseif={hasRequests}>
+    <div class="slds-scrollable_x">
+      <lightning-datatable
+        key-field="id"
+        data={rows}
+        columns={columns}
+        hide-checkbox-column
+        onrowaction={handleRowAction}
+      ></lightning-datatable>
+    </div>
+  </template>
+  <template lwc:else>
+    <p
+      class="slds-box slds-text-align_center slds-text-color_weak"
+      data-id="empty"
+    >
+      {emptyMessage}
+    </p>
+  </template>
+</template>

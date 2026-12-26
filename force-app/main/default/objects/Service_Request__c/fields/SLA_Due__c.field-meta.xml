@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SLA_Due__c</fullName>
+    <description>Deadline in business hours. Calculated from priority and territory.</description>
+    <inlineHelpText>Deadline in business hours. Calculated from priority and territory.</inlineHelpText>
+    <label>SLA Due</label>
+    <required>false</required>
+    <type>DateTime</type>
+</CustomField>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Technician_Required_For_Status</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(ISBLANK(Assigned_Technician__c), OR(ISPICKVAL(Status__c, "Assigned"), ISPICKVAL(Status__c, "In Progress"), ISPICKVAL(Status__c, "On Hold"), ISPICKVAL(Status__c, "Completed")))</errorConditionFormula>
+    <errorDisplayField>Status__c</errorDisplayField>
+    <errorMessage>Assign a technician before moving the request to this status.</errorMessage>
+</ValidationRule>

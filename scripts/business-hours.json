@@ -1,0 +1,15 @@
+{
+    "TimeZoneSidKey":  "Asia/Kolkata",
+    "FridayEndTime":  "18:00:00.000Z",
+    "WednesdayEndTime":  "18:00:00.000Z",
+    "Name":  "FieldFix Weekdays",
+    "IsActive":  true,
+    "MondayStartTime":  "09:00:00.000Z",
+    "WednesdayStartTime":  "09:00:00.000Z",
+    "TuesdayStartTime":  "09:00:00.000Z",
+    "ThursdayEndTime":  "18:00:00.000Z",
+    "FridayStartTime":  "09:00:00.000Z",
+    "ThursdayStartTime":  "09:00:00.000Z",
+    "MondayEndTime":  "18:00:00.000Z",
+    "TuesdayEndTime":  "18:00:00.000Z"
+}

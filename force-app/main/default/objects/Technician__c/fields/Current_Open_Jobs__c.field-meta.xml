@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Current_Open_Jobs__c</fullName>
+    <defaultValue>0</defaultValue>
+    <description>Maintained by Apex. Counts Assigned, In Progress and On Hold requests.</description>
+    <inlineHelpText>Maintained by Apex. Counts Assigned, In Progress and On Hold requests.</inlineHelpText>
+    <label>Current Open Jobs</label>
+    <precision>4</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <type>Number</type>
+</CustomField>

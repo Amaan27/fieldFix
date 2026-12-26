@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Is_My_Job__c</fullName>
+    <description>True when the running user is the assigned technician. Used by the My Jobs list view.</description>
+    <formula>AND(NOT(ISBLANK(Assigned_Technician__c)), Assigned_Technician__r.User__c = $User.Id)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>True when the running user is the assigned technician. Used by the My Jobs list view.</inlineHelpText>
+    <label>Is My Job</label>
+    <type>Checkbox</type>
+</CustomField>

@@ -1,0 +1,56 @@
+<template>
+  <h2 class="slds-text-heading_small slds-m-bottom_small">
+    Technicians ({technicians.length})
+  </h2>
+  <template lwc:if={hasTechnicians}>
+    <ul class="slds-has-dividers_bottom-space">
+      <template for:each={rows} for:item="technician">
+        <li key={technician.id} class="slds-item" data-id={technician.id}>
+          <div class="slds-grid slds-grid_align-spread">
+            <a
+              href={technician.url}
+              class="slds-truncate"
+              title={technician.name}
+              >{technician.name}</a
+            >
+            <span class="slds-no-flex slds-m-left_small" data-field="load">
+              <template lwc:if={technician.isFull}>
+                <lightning-icon
+                  icon-name="utility:warning"
+                  size="xx-small"
+                  variant="warning"
+                  class="slds-m-right_xx-small"
+                ></lightning-icon>
+              </template>
+              {technician.load}
+            </span>
+          </div>
+          <div
+            class="slds-progress-bar slds-progress-bar_circular slds-m-vertical_xx-small"
+            role="progressbar"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow={technician.percent}
+            aria-label={technician.ariaLabel}
+          >
+            <span
+              class="slds-progress-bar__value"
+              style={technician.barStyle}
+            ></span>
+          </div>
+          <p class="slds-text-body_small slds-text-color_weak">
+            {technician.detail}
+          </p>
+        </li>
+      </template>
+    </ul>
+  </template>
+  <template lwc:else>
+    <p
+      class="slds-box slds-text-align_center slds-text-color_weak"
+      data-id="empty"
+    >
+      No active technicians here.
+    </p>
+  </template>
+</template>
